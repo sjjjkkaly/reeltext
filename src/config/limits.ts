@@ -15,6 +15,3 @@ export const FREE_MODE_LIMITS: FreeModeLimits = {
   supportedExtensions: ['.mp4', '.mov', '.webm'],
   maxWordsPerLineDefault: 4,
 };
-
-export const ADSENSE_PUBLISHER_ID =
-  (import.meta.env.VITE_ADSENSE_PUBLISHER_ID as string | undefined)?.trim() ?? '';

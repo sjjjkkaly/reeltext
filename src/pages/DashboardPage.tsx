@@ -236,8 +236,6 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <AdSlot placement="dashboard-banner" />
-
         {storageError && (
           <div
             role="alert"
@@ -453,6 +451,8 @@ export default function DashboardPage() {
             </Card>
           </div>
         </div>
+
+        <AdSlot placement="bottom-banner" />
       </section>
 
       <ConfirmDialog

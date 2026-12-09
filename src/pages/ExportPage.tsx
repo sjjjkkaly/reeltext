@@ -197,8 +197,6 @@ export default function ExportPage() {
           </ButtonLink>
         </div>
 
-        <AdSlot placement="export-page" />
-
         <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
           {/* Preview Column */}
           <Card className="p-5 space-y-4">
@@ -382,6 +380,8 @@ export default function ExportPage() {
             </Card>
           </div>
         </div>
+
+        <AdSlot placement="bottom-banner" />
       </section>
     </AppLayout>
   );

@@ -22,7 +22,13 @@ import {
   parseOpenAiVerbosePayload,
   setSessionApiKey,
 } from '../byoAiService';
-import { isAdSenseEnabled } from '@/components/ui/AdSlot';
+import {
+  isValidAdSlotId,
+  isValidPublisherId,
+  normalizePublisherId,
+  shouldRenderAdPlacement,
+  toAdsTxtPublisherId,
+} from '@/config/adsense';
 import type { CaptionSegment } from '@/types/caption';
 
 const SEGMENTS: CaptionSegment[] = [
@@ -110,9 +116,32 @@ describe('Stage 7 Export, Stage 8 BYO AI, and Stage 9 AdSense Gating', () => {
     expect(oaiSegs[0].words).toHaveLength(2);
   });
 
-  it('keeps AdSense disabled unless a valid publisher ID is provided', () => {
-    expect(isAdSenseEnabled('')).toBe(false);
-    expect(isAdSenseEnabled('invalid-id')).toBe(false);
-    expect(isAdSenseEnabled('ca-pub-1234567890123456')).toBe(true);
+  it('keeps AdSense placements disabled by default and enables them only when approved with valid IDs', () => {
+    expect(isValidPublisherId('')).toBe(false);
+    expect(isValidPublisherId('invalid-id')).toBe(false);
+    expect(isValidPublisherId('ca-pub-2791898546368668')).toBe(true);
+    expect(normalizePublisherId('pub-2791898546368668')).toBe('ca-pub-2791898546368668');
+    expect(toAdsTxtPublisherId('ca-pub-2791898546368668')).toBe('pub-2791898546368668');
+    expect(isValidAdSlotId('1234567890')).toBe(true);
+    expect(isValidAdSlotId('')).toBe(false);
+
+    const disabledConfig = {
+      publisherId: 'ca-pub-2791898546368668',
+      adsEnabled: false,
+      slots: {
+        'header-banner': '1234567890',
+        'between-sections': '1234567890',
+        'bottom-banner': '1234567890',
+        'desktop-sidebar': '1234567890',
+        'below-editor': '1234567890',
+      },
+    };
+    expect(shouldRenderAdPlacement('header-banner', disabledConfig)).toBe(false);
+
+    const enabledConfig = {
+      ...disabledConfig,
+      adsEnabled: true,
+    };
+    expect(shouldRenderAdPlacement('header-banner', enabledConfig)).toBe(true);
   });
 });

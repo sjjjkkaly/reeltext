@@ -120,7 +120,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <AdSlot placement="landing-banner" />
+      <AdSlot placement="header-banner" />
 
       {/* SECTION A: FEATURES */}
       <section
@@ -228,6 +228,8 @@ export default function LandingPage() {
         </div>
       </section>
 
+      <AdSlot placement="between-sections" />
+
       {/* SECTION D: WHY REELTEXT */}
       <section
         id="why-reeltext"
@@ -308,6 +310,8 @@ export default function LandingPage() {
           ))}
         </div>
       </section>
+
+      <AdSlot placement="bottom-banner" />
     </AppLayout>
   );
 }

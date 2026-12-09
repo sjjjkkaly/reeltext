@@ -3,8 +3,8 @@ export const BRAND = {
   attribution: 'by Saiyam Jain',
   attributionTitle: 'By Saiyam Jain',
   tagline: 'Your Videos. Perfect Captions. Zero Hassle.',
-  website: 'https://reeltext.jainsaiyam.in',
-  websiteDisplay: 'reeltext.jainsaiyam.in',
+  website: 'https://reeltext.vercel.app',
+  websiteDisplay: 'reeltext.vercel.app',
   mainDomain: 'https://jainsaiyam.in',
   mainDomainDisplay: 'jainsaiyam.in',
   social: {

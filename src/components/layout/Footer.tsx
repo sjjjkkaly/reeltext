@@ -44,6 +44,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/guides" className="text-[#D4D4D8] hover:text-white">
+                    Creator Guides
+                  </Link>
+                </li>
+                <li>
                   <Link to="/how-it-works" className="text-[#D4D4D8] hover:text-white">
                     How It Works
                   </Link>
