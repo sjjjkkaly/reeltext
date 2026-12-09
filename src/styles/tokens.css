@@ -1,0 +1,58 @@
+:root {
+  /* Palette */
+  --rt-bg-deep: #08060d;
+  --rt-bg-charcoal: #100b19;
+  --rt-bg-elevated: #191025;
+  --rt-bg-glass: rgba(25, 16, 37, 0.72);
+
+  --rt-accent-primary: #6d28d9;
+  --rt-accent-violet: #7c3aed;
+  --rt-accent-electric: #9333ea;
+  --rt-accent-lavender: #a78bfa;
+  --rt-accent-soft: #c4b5fd;
+
+  --rt-text-primary: #ffffff;
+  --rt-text-secondary: #d4d4d8;
+  --rt-text-muted: #a1a1aa;
+
+  --rt-border-subtle: rgba(167, 139, 250, 0.16);
+  --rt-border-strong: rgba(167, 139, 250, 0.34);
+
+  /* Scrollbar theming (modern dark mode) */
+  --rt-scrollbar-track: #100b19;
+  --rt-scrollbar-thumb: #4c1d95;
+
+  color-scheme: dark;
+  accent-color: var(--rt-accent-violet);
+  scrollbar-color: var(--rt-scrollbar-thumb) var(--rt-scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--rt-scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--rt-scrollbar-thumb);
+    border-radius: 999px;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --rt-bg-deep: Canvas;
+    --rt-bg-charcoal: Canvas;
+    --rt-bg-elevated: Canvas;
+    --rt-bg-glass: Canvas;
+    --rt-text-primary: CanvasText;
+    --rt-text-secondary: CanvasText;
+    --rt-text-muted: GrayText;
+    --rt-border-subtle: CanvasText;
+    --rt-border-strong: Highlight;
+  }
+}

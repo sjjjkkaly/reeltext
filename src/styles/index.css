@@ -1,0 +1,303 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--rt-bg-deep);
+    color: var(--rt-text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    background-color: var(--rt-bg-deep);
+    color: var(--rt-text-primary);
+    overflow-x: clip;
+  }
+
+  :where(a:any-link, button, summary, input, select, textarea):focus-visible {
+    outline: 2px solid var(--rt-accent-soft);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .rt-glass {
+    background: var(--rt-bg-glass);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--rt-border-subtle);
+  }
+
+  .rt-card {
+    background: linear-gradient(180deg, rgba(25, 16, 37, 0.85) 0%, rgba(16, 11, 25, 0.94) 100%);
+    border: 1px solid var(--rt-border-subtle);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .rt-glow-purple {
+    box-shadow: 0 0 36px rgba(124, 58, 237, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .rt-hero-mesh {
+    background:
+      radial-gradient(65% 55% at 50% 0%, rgba(124, 58, 237, 0.24) 0%, rgba(109, 40, 217, 0.08) 45%, transparent 75%),
+      radial-gradient(40% 35% at 85% 20%, rgba(147, 51, 234, 0.16) 0%, transparent 70%);
+  }
+
+  .rt-skip-link {
+    position: fixed;
+    inset-block-start: -100%;
+    inset-inline-start: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.75rem;
+    background: var(--rt-accent-primary);
+    color: var(--rt-text-primary);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rt-accent-soft);
+  }
+
+  .rt-skip-link:focus-visible {
+    inset-block-start: 1rem;
+  }
+
+  /* Accessible animated FAQ accordion using native <details> & ::details-content */
+  .rt-faq-item {
+    background: rgba(16, 11, 25, 0.9);
+    border: 1px solid var(--rt-border-subtle);
+    border-radius: 1rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .rt-faq-item[open] {
+    border-color: var(--rt-border-strong);
+    background: rgba(25, 16, 37, 0.75);
+  }
+
+  .rt-faq-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.25rem 1.35rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--rt-text-primary);
+    user-select: none;
+  }
+
+  .rt-faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .rt-faq-summary::before {
+    content: "";
+    inline-size: 0.65rem;
+    block-size: 0.65rem;
+    flex-shrink: 0;
+    border-inline-end: 2px solid var(--rt-accent-lavender);
+    border-block-end: 2px solid var(--rt-accent-lavender);
+    transform: rotate(-45deg);
+    transform-origin: center;
+  }
+
+  .rt-faq-item[open] > .rt-faq-summary::before {
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rt-faq-summary::before {
+      transition: transform 0.2s ease;
+    }
+
+    .rt-faq-item::details-content {
+      transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  .rt-faq-item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .rt-faq-item:not([open])::details-content {
+    block-size: 0;
+  }
+
+  /* Caption preview micro-animations (compositor-only, opt-in for reduced motion) */
+  @media (prefers-reduced-motion: no-preference) {
+    .rt-caption-pop {
+      animation: rt-pop-word 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  /* Native modal dialog scroll containment & backdrop */
+  dialog.rt-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog.rt-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(8, 6, 13, 0.78);
+    backdrop-filter: blur(6px);
+  }
+
+  /* Brand-consistent accessible range slider (seek & volume) */
+  input[type='range'].rt-slider {
+    --slider-track-size: 0.42rem;
+    --slider-thumb-size: 1rem;
+    --slider-track-radius: 999px;
+    --slider-thumb-radius: 50%;
+    --slider-track-color: rgba(255, 255, 255, 0.18);
+    --slider-fill-color: #9333ea;
+    --slider-thumb-color: #c4b5fd;
+    --slider-direction: to right;
+    --attr-min: 0;
+    --attr-max: 100;
+    --control-value: 0;
+    --slider-progress: calc(
+      (var(--control-value) - var(--attr-min)) / max(0.0001, (var(--attr-max) - var(--attr-min))) * 100%
+    );
+
+    appearance: none;
+    inline-size: 100%;
+    block-size: 2rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  input[type='range'].rt-slider::-webkit-slider-runnable-track {
+    block-size: var(--slider-track-size);
+    border: 0;
+    border-radius: var(--slider-track-radius);
+    background: linear-gradient(
+      var(--slider-direction),
+      var(--slider-fill-color) var(--slider-progress),
+      var(--slider-track-color) var(--slider-progress)
+    );
+  }
+
+  input[type='range'].rt-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: var(--slider-thumb-size);
+    block-size: var(--slider-thumb-size);
+    margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+    border: 2px solid #ffffff;
+    border-radius: var(--slider-thumb-radius);
+    background: var(--slider-thumb-color);
+    box-shadow: 0 0 12px rgba(124, 58, 237, 0.6);
+  }
+
+  input[type='range'].rt-slider::-moz-range-track {
+    block-size: var(--slider-track-size);
+    border: 0;
+    border-radius: var(--slider-track-radius);
+    background: var(--slider-track-color);
+  }
+
+  input[type='range'].rt-slider::-moz-range-progress {
+    block-size: var(--slider-track-size);
+    border-radius: var(--slider-track-radius);
+    background: var(--slider-fill-color);
+  }
+
+  input[type='range'].rt-slider::-moz-range-thumb {
+    inline-size: var(--slider-thumb-size);
+    block-size: var(--slider-thumb-size);
+    border: 2px solid #ffffff;
+    border-radius: var(--slider-thumb-radius);
+    background: var(--slider-thumb-color);
+  }
+
+  input[type='range'].rt-slider:focus-visible {
+    outline: 2px solid var(--rt-accent-soft);
+    outline-offset: 4px;
+  }
+
+  /* Accessible styled <progress> bar per modern-web-guidance */
+  progress.rt-progress {
+    appearance: none;
+    border: 0 solid;
+    overflow: clip;
+    container-type: inline-size;
+    inline-size: 100%;
+    block-size: 0.625rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    --progress-bar-radius: 999px;
+    --progress-bar-fill: linear-gradient(90deg, #6d28d9 0%, #9333ea 55%, #c4b5fd 100%);
+    --progress-bar-indeterminate-size: 32%;
+    --progress-bar-indeterminate-animation-duration: 1.5s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    progress.rt-progress {
+      --progress-bar-indeterminate-animation-duration: 10s;
+    }
+  }
+
+  progress.rt-progress:indeterminate {
+    --progress-bar-animation: rt-progress-indeterminate var(--progress-bar-indeterminate-animation-duration) infinite linear;
+  }
+
+  progress.rt-progress::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  progress.rt-progress::-webkit-progress-value {
+    background: var(--progress-bar-fill);
+    border-radius: var(--progress-bar-radius);
+    transition: inline-size 0.25s ease;
+    animation: var(--progress-bar-animation, revert-rule);
+  }
+
+  progress.rt-progress::-moz-progress-bar {
+    background: var(--progress-bar-fill);
+    border-radius: var(--progress-bar-radius);
+    transition: inline-size 0.25s ease;
+    animation: var(--progress-bar-animation, revert-rule);
+  }
+}
+
+@keyframes rt-progress-indeterminate {
+  from,
+  to {
+    inline-size: var(--progress-bar-indeterminate-size);
+    margin-right: auto;
+  }
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 100cqi;
+  }
+}
+
+@keyframes rt-pop-word {
+  0% {
+    transform: scale(0.92) translateY(3px);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
