@@ -5,6 +5,7 @@ import {
   buildFfmpegArgs,
   buildOverlayTimeline,
   computeExportDimensions,
+  parseFfmpegTimeSeconds,
 } from '../ffmpegExportService';
 import {
   formatSrtTimestamp,
@@ -84,6 +85,10 @@ describe('Stage 7 Export, Stage 8 BYO AI, and Stage 9 AdSense Gating', () => {
     const args = buildFfmpegArgs('input.mp4', 'output.mp4', v916, 'medium', true);
     expect(args.join(' ')).toContain('overlay=0:0:eof_action=pass[outv]');
     expect(args).toContain('libx264');
+    expect(args).toContain('-threads');
+    expect(args).toContain('1');
+    expect(parseFfmpegTimeSeconds('frame=  120 fps= 24 q=23.0 size= 256kB time=00:01:04.25 bitrate=32.6kbits/s')).toBeCloseTo(64.25, 2);
+    expect(parseFfmpegTimeSeconds('no timestamp here')).toBeNull();
   });
 
   it('stores BYO AI keys strictly in session memory and parses provider payloads', () => {
