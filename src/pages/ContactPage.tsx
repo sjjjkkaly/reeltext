@@ -1,9 +1,16 @@
 import { useState, type FormEvent } from 'react';
 import { Mail, Globe, CheckCircle2 } from 'lucide-react';
 import { AppLayout } from '@/components/layout/AppLayout';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { BRAND } from '@/config/brand';
+import { buildBreadcrumbSchema } from '@/config/seo';
+
+const BREADCRUMBS = [
+  { label: 'Home', to: '/' },
+  { label: 'Contact Us', to: '/contact' },
+];
 
 export default function ContactPage() {
   const [name, setName] = useState('');
@@ -20,11 +27,17 @@ export default function ContactPage() {
   };
 
   return (
-    <AppLayout title="Contact | ReelText by Saiyam Jain">
-      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+    <AppLayout
+      title="Contact Us | ReelText – By Saiyam Jain"
+      description="Contact Saiyam Jain for feedback, bug reports, or creator support on ReelText free AI video captioning platform."
+      canonicalPath="/contact"
+      schemaGraph={[buildBreadcrumbSchema(BREADCRUMBS)]}
+    >
+      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+        <Breadcrumbs items={BREADCRUMBS} />
         <h1 className="text-3xl font-extrabold text-white sm:text-4xl">Contact ReelText</h1>
         <p className="mt-3 text-base text-[#D4D4D8]">
-          Questions, feedback, or creator partnerships? Reach out to Saiyam Jain.
+          Questions, feedback, or feature ideas? Reach out directly to Saiyam Jain.
         </p>
 
         <div className="mt-10 grid gap-6 md:grid-cols-[0.9fr_1.1fr]">
@@ -33,7 +46,7 @@ export default function ContactPage() {
             <div className="space-y-3 text-sm text-[#D4D4D8]">
               <p className="flex items-center gap-2.5">
                 <Mail className="size-4 text-[#A78BFA]" aria-hidden="true" />
-                <a href={`mailto:${BRAND.contactEmail}`} className="hover:text-white underline underline-offset-4">
+                <a href={`mailto:${BRAND.contactEmail}`} className="underline underline-offset-4 hover:text-white">
                   {BRAND.contactEmail}
                 </a>
               </p>
@@ -43,7 +56,7 @@ export default function ContactPage() {
                   href={BRAND.mainDomain}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white underline underline-offset-4"
+                  className="underline underline-offset-4 hover:text-white"
                 >
                   {BRAND.mainDomainDisplay}
                 </a>

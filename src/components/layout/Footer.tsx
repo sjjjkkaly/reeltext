@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { BRAND } from '@/config/brand';
-import { FOOTER_LINKS } from '@/data/navigation';
+import { FOOTER_LINKS, FOOTER_SEO_TOOL_LINKS } from '@/data/navigation';
 
 export function Footer() {
   return (
     <footer className="border-t border-[#A78BFA]/15 bg-[#08060D]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-sm space-y-3">
             <BrandLogo />
             <p className="text-sm leading-relaxed text-[#A1A1AA]">
@@ -27,7 +27,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-wider text-[#C4B5FD]">
                 Platform
@@ -44,6 +44,16 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/editor" className="text-[#D4D4D8] hover:text-white">
+                    Caption Editor
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/blog" className="text-[#D4D4D8] hover:text-white">
+                    ReelText Blog
+                  </Link>
+                </li>
+                <li>
                   <Link to="/guides" className="text-[#D4D4D8] hover:text-white">
                     Creator Guides
                   </Link>
@@ -53,11 +63,36 @@ export function Footer() {
                     How It Works
                   </Link>
                 </li>
-                <li>
-                  <Link to="/editor" className="text-[#D4D4D8] hover:text-white">
-                    Caption Editor
-                  </Link>
-                </li>
+              </ul>
+            </div>
+
+            <div className="col-span-2 sm:col-span-1">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#C4B5FD]">
+                Caption Tools
+              </h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                {FOOTER_SEO_TOOL_LINKS.slice(0, 5).map((link) => (
+                  <li key={link.to}>
+                    <Link to={link.to} className="text-[#D4D4D8] hover:text-white">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="col-span-2 sm:col-span-1">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#C4B5FD]">
+                Use Cases
+              </h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                {FOOTER_SEO_TOOL_LINKS.slice(5).map((link) => (
+                  <li key={link.to}>
+                    <Link to={link.to} className="text-[#D4D4D8] hover:text-white">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -73,14 +108,6 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#C4B5FD]">
-                Connect
-              </h2>
-              <ul className="mt-3 space-y-2 text-sm">
                 <li>
                   <a
                     href={BRAND.social.instagram}
@@ -101,16 +128,6 @@ export function Footer() {
                     YouTube
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={BRAND.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#D4D4D8] hover:text-white"
-                  >
-                    {BRAND.websiteDisplay}
-                  </a>
-                </li>
               </ul>
             </div>
           </div>
@@ -118,9 +135,10 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-[#A1A1AA] sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {new Date().getFullYear()} {BRAND.name} {BRAND.attribution}. All rights reserved.
+            &copy; {new Date().getFullYear()} {BRAND.name} {BRAND.attribution}. Built for creators
+            worldwide.
           </p>
-          <p>100% Free &middot; Bring Your Own Free Gemini Key &middot; No compulsory login</p>
+          <p>{BRAND.websiteDisplay}</p>
         </div>
       </div>
     </footer>

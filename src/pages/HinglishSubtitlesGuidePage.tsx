@@ -1,17 +1,43 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { AppLayout } from '@/components/layout/AppLayout';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { ButtonLink } from '@/components/ui/Button';
 import { AdSlot } from '@/components/ui/AdSlot';
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildCanonicalUrl,
+} from '@/config/seo';
+
+const BREADCRUMBS = [
+  { label: 'Home', to: '/' },
+  { label: 'Creator Guides', to: '/guides' },
+  { label: 'Hindi & Hinglish Subtitles', to: '/guides/hindi-hinglish-subtitles' },
+];
 
 export default function HinglishSubtitlesGuidePage() {
   return (
     <AppLayout
       title="Hindi & Hinglish Video Subtitles Guide | ReelText Guides"
       description="Learn when to use Roman Hinglish vs Hindi Devanagari subtitles, how to preserve natural code-switching, and when to export MP4 vs SRT and VTT."
+      canonicalPath="/guides/hindi-hinglish-subtitles"
+      ogType="article"
+      schemaGraph={[
+        buildBreadcrumbSchema(BREADCRUMBS),
+        buildArticleSchema({
+          headline: 'Hindi vs Roman Hinglish Subtitles: Preserving Authentic Code-Switching',
+          description:
+            'Learn when to use Roman Hinglish vs Hindi Devanagari subtitles, how to preserve natural code-switching, and when to export MP4 vs SRT and VTT.',
+          url: buildCanonicalUrl('/guides/hindi-hinglish-subtitles'),
+          datePublished: '2026-12-09',
+          dateModified: '2026-12-10',
+        }),
+      ]}
     >
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <Breadcrumbs items={BREADCRUMBS} />
         <Link
           to="/guides"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C4B5FD] hover:text-white"

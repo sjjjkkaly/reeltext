@@ -1,9 +1,16 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Film, Languages, Sparkles } from 'lucide-react';
 import { AppLayout } from '@/components/layout/AppLayout';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { ButtonLink } from '@/components/ui/Button';
 import { AdSlot } from '@/components/ui/AdSlot';
+import { buildBreadcrumbSchema } from '@/config/seo';
+
+const BREADCRUMBS = [
+  { label: 'Home', to: '/' },
+  { label: 'Creator Guides', to: '/guides' },
+];
 
 const GUIDES = [
   {
@@ -29,10 +36,13 @@ const GUIDES = [
 export default function GuidesPage() {
   return (
     <AppLayout
-      title="Creator Guides for Video Captions & Reels | ReelText – by Saiyam Jain"
+      title="Creator Guides for Video Captions & Reels | ReelText"
       description="Free creator guides on Instagram Reels captions, watch-time hooks, safe-zone typography, Hindi Devanagari vs Roman Hinglish subtitles, and SRT/VTT workflows."
+      canonicalPath="/guides"
+      schemaGraph={[buildBreadcrumbSchema(BREADCRUMBS)]}
     >
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+        <Breadcrumbs items={BREADCRUMBS} />
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#A78BFA]">
             <BookOpen className="size-3.5" aria-hidden="true" />

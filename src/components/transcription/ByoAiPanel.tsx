@@ -21,6 +21,7 @@ import {
   transcribeWithByoAi,
   type GeminiModelId,
 } from '@/services/byoAiService';
+import { trackEvent } from '@/services/analytics';
 import type { CaptionSegment, LanguageMode } from '@/types/caption';
 import type { AiProviderId } from '@/types/project';
 import { Button } from '@/components/ui/Button';
@@ -80,6 +81,11 @@ export function ByoAiPanel({
     const controller = new AbortController();
     abortRef.current = controller;
 
+    trackEvent('caption_generation_started', {
+      language,
+      provider,
+    });
+
     try {
       const segments = await transcribeWithByoAi({
         provider,
@@ -88,6 +94,11 @@ export function ByoAiPanel({
         language,
         signal: controller.signal,
         onStatus: setStatusMessage,
+      });
+      trackEvent('caption_generation_completed', {
+        language,
+        provider,
+        segment_count: segments.length,
       });
       setStatusMessage(
         `Generated ${segments.length} ${language.toUpperCase()} caption segments with ${activeProvider.name}!`,

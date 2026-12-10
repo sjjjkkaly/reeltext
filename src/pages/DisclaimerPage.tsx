@@ -1,15 +1,25 @@
 import { Link } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { BRAND } from '@/config/brand';
+import { buildBreadcrumbSchema } from '@/config/seo';
+
+const BREADCRUMBS = [
+  { label: 'Home', to: '/' },
+  { label: 'Disclaimer', to: '/disclaimer' },
+];
 
 export default function DisclaimerPage() {
   return (
     <AppLayout
-      title="Disclaimer | ReelText – by Saiyam Jain"
+      title="Disclaimer | ReelText – By Saiyam Jain"
       description="Read the official ReelText disclaimer covering AI caption accuracy, local browser video processing, user-owned API keys, and advertising disclosures."
+      canonicalPath="/disclaimer"
+      schemaGraph={[buildBreadcrumbSchema(BREADCRUMBS)]}
     >
-      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+        <Breadcrumbs items={BREADCRUMBS} />
         <h1 className="text-3xl font-extrabold text-white sm:text-4xl">Disclaimer</h1>
         <p className="mt-2 text-sm text-[#A1A1AA]">
           {BRAND.name} &ndash; {BRAND.attribution} &middot; {BRAND.websiteDisplay}

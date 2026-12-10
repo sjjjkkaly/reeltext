@@ -1,14 +1,24 @@
 import { AppLayout } from '@/components/layout/AppLayout';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { BRAND } from '@/config/brand';
+import { buildBreadcrumbSchema } from '@/config/seo';
+
+const BREADCRUMBS = [
+  { label: 'Home', to: '/' },
+  { label: 'Terms and Conditions', to: '/terms-and-conditions' },
+];
 
 export default function TermsPage() {
   return (
     <AppLayout
-      title="Terms and Conditions | ReelText – by Saiyam Jain"
-      description="Terms and conditions for using ReelText free AI video captioning tools, caption templates, and local MP4/SRT/VTT exports."
+      title="Terms and Conditions | ReelText – By Saiyam Jain"
+      description="Terms and conditions for using ReelText free AI video captioning tools, caption templates, and browser-based MP4, SRT, and VTT exports."
+      canonicalPath="/terms-and-conditions"
+      schemaGraph={[buildBreadcrumbSchema(BREADCRUMBS)]}
     >
-      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+        <Breadcrumbs items={BREADCRUMBS} />
         <h1 className="text-3xl font-extrabold text-white sm:text-4xl">
           Terms and Conditions
         </h1>
@@ -21,14 +31,14 @@ export default function TermsPage() {
             <h2 className="text-lg font-bold text-white">1. Acceptance of Terms</h2>
             <p className="mt-2">
               By accessing or using {BRAND.name} ({BRAND.websiteDisplay}), you agree to these Terms
-              and Conditions. ReelText is provided 100% free of charge for creating, editing, and
+              and Conditions. ReelText is provided free of charge for creating, editing, and
               exporting video captions in your browser.
             </p>
           </div>
           <div>
             <h2 className="text-lg font-bold text-white">2. Content Ownership &amp; Acceptable Use</h2>
             <p className="mt-2">
-              You retain 100% ownership and legal responsibility for all videos, audio tracks, and
+              You retain full ownership and legal responsibility for all videos, audio tracks, and
               captions you create or export with ReelText. You agree not to use the service to
               process unlawful, infringing, or harmful material.
             </p>
@@ -45,7 +55,7 @@ export default function TermsPage() {
           <div>
             <h2 className="text-lg font-bold text-white">4. Browser Processing Limits</h2>
             <p className="mt-2">
-              Video decoding and FFmpeg.wasm MP4 rendering run on your device CPU and memory.
+              Video decoding and local MP4 rendering run on your device CPU, GPU, and memory.
               Default limits (5 minutes, 200 MB) help maintain browser stability.
             </p>
           </div>

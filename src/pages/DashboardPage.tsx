@@ -29,6 +29,7 @@ import {
   saveProject,
 } from '@/services/projectStorage';
 import { formatDuration, formatFileSize } from '@/services/videoService';
+import { bucketDurationSeconds, bucketFileSizeMb, trackEvent } from '@/services/analytics';
 import type { CaptionSegment, CaptionTemplateId, LanguageMode } from '@/types/caption';
 import type { AiProviderId, AspectRatioPreset, VideoMetadata, VideoProject } from '@/types/project';
 
@@ -93,6 +94,7 @@ export default function DashboardPage() {
   const handleLanguageChange = (nextLang: LanguageMode) => {
     setLanguage(nextLang);
     savePreferences({ language: nextLang });
+    trackEvent('language_selected', { language: nextLang, source: 'dashboard' });
     if (activeProject) {
       void persistActiveProjectUpdate({ ...activeProject, language: nextLang });
     }
@@ -145,6 +147,11 @@ export default function DashboardPage() {
 
     try {
       await saveProject(project, file);
+      trackEvent('video_uploaded', {
+        mime_type: metadata.mimeType || 'video/mp4',
+        size_bucket: bucketFileSizeMb(metadata.sizeBytes),
+        duration_bucket: bucketDurationSeconds(metadata.durationSeconds),
+      });
       setActiveProject(project);
       setActiveBlob(file);
       const updatedList = await listProjects();
@@ -208,7 +215,12 @@ export default function DashboardPage() {
   const currentStyle = activeProject?.style ?? getTemplatePreset(templateId).style;
 
   return (
-    <AppLayout title="Dashboard | ReelText by Saiyam Jain">
+    <AppLayout
+      title="Dashboard | ReelText by Saiyam Jain"
+      canonicalPath="/dashboard"
+      robots="noindex, follow"
+      pageType="app-workspace"
+    >
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         {/* Welcome Header */}
         <div className="flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center sm:justify-between">

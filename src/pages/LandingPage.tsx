@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Edit3,
   FileText,
@@ -14,6 +16,7 @@ import {
   ShieldCheck,
   Sliders,
   Sparkles,
+  Users,
 } from 'lucide-react';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button';
@@ -21,7 +24,15 @@ import { Card } from '@/components/ui/Card';
 import { AdSlot } from '@/components/ui/AdSlot';
 import { HeroProductPreview } from '@/components/landing/HeroProductPreview';
 import { CaptionTemplateCard } from '@/components/landing/CaptionTemplateCard';
+import {
+  buildOrganizationSchema,
+  buildPersonSchema,
+  buildSoftwareApplicationSchema,
+  buildWebsiteSchema,
+} from '@/config/seo';
+import { trackEvent } from '@/services/analytics';
 import { CAPTION_TEMPLATES } from '@/data/templates';
+import { FOOTER_SEO_TOOL_LINKS } from '@/data/navigation';
 import {
   FAQ_ITEMS,
   HOW_IT_WORKS_STEPS,
@@ -31,6 +42,43 @@ import {
 } from '@/data/landingContent';
 import { BRAND } from '@/config/brand';
 import type { CaptionTemplatePreset } from '@/types/caption';
+
+const HOMEPAGE_SCHEMA = [
+  buildOrganizationSchema(),
+  buildPersonSchema(),
+  buildWebsiteSchema(),
+  buildSoftwareApplicationSchema(),
+];
+
+const CREATOR_AUDIENCES = [
+  {
+    title: 'Instagram Reels Creators',
+    description:
+      'Add punchy 9:16 captions in Hindi, English, or Roman Hinglish so viewers scrolling on mute understand your hook right away.',
+  },
+  {
+    title: 'YouTube Shorts & Long-Form Channels',
+    description:
+      'Render burned-in Shorts captions or download time-coded SRT and VTT subtitle tracks for multi-language YouTube uploads.',
+  },
+  {
+    title: 'Podcasters & Interviewers',
+    description:
+      'Turn talking-head podcast clips into scroll-stopping social reels with clean Podcast and Classic lower-third templates.',
+  },
+  {
+    title: 'Educators, Coaches & Businesses',
+    description:
+      'Improve lecture clarity, product demos, and training videos with accessible subtitles and zero monthly SaaS overhead.',
+  },
+] as const;
+
+const SUBTITLE_BENEFITS = [
+  'Keeps viewers engaged when social feeds autoplay muted by default.',
+  'Makes spoken Hindi, English, and Indian code-switched Hinglish accessible to hearing-impaired viewers and non-native listeners.',
+  'Eliminates tedious manual typing and timing adjustments with word-by-word AI segmentation.',
+  'Lets you repurpose one video cleanly across 9:16 Reels, 16:9 YouTube, and 1:1 square social feeds.',
+] as const;
 
 function FeatureIcon({ name }: { name: FeatureItem['iconName'] }) {
   const cls = 'size-5 text-[#C4B5FD]';
@@ -66,34 +114,62 @@ export default function LandingPage() {
   );
 
   return (
-    <AppLayout title="ReelText — Your Videos Deserve Better Captions. | By Saiyam Jain">
+    <AppLayout
+      title="Free AI Auto Caption Generator Online | ReelText"
+      description="Generate accurate Hindi, English and Hinglish video captions automatically with ReelText. Create stylish subtitles for Instagram Reels and YouTube Shorts."
+      canonicalPath="/"
+      pageType="homepage"
+      schemaGraph={HOMEPAGE_SCHEMA}
+    >
       {/* HERO SECTION */}
       <section className="rt-hero-mesh relative overflow-hidden border-b border-white/10">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 lg:px-8 lg:py-24">
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30 bg-[#191025]/90 px-3.5 py-1.5 text-xs font-semibold text-[#C4B5FD]">
               <Sparkles className="size-3.5 text-[#A78BFA]" aria-hidden="true" />
-              <span>{BRAND.name} {BRAND.attributionTitle} &middot; 100% Free &middot; Bring Your Own Free AI Key</span>
+              <span>{BRAND.name} {BRAND.attributionTitle} &middot; 100% Free &middot; Browser-Based</span>
             </div>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
-              Your Videos Deserve{' '}
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08] [text-wrap:balance]">
+              Free AI Auto Caption Generator{' '}
               <span className="bg-gradient-to-r from-[#A78BFA] via-[#C4B5FD] to-[#9333EA] bg-clip-text text-transparent">
-                Better Captions.
+                for Videos
               </span>
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-[#D4D4D8] sm:text-lg">
-              Generate stunning Hindi, English and Hinglish captions in seconds. Choose trending
-              styles, customize everything and export your videos.
+            <p className="max-w-xl text-base leading-relaxed text-[#D4D4D8] sm:text-lg [text-wrap:pretty]">
+              Generate stunning Hindi, English and Hinglish captions in seconds. Choose 10 trending
+              styles for Instagram Reels and YouTube Shorts, customize every word, and export
+              captioned MP4, SRT, or VTT locally.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <ButtonLink to="/dashboard" size="lg">
+              <ButtonLink
+                to="/dashboard"
+                size="lg"
+                onClick={() =>
+                  trackEvent('cta_click', {
+                    cta_label: 'Start Creating Free',
+                    destination: '/dashboard',
+                    source_path: '/',
+                  })
+                }
+              >
                 <span>Start Creating Free</span>
                 <ArrowRight className="size-4" aria-hidden="true" />
               </ButtonLink>
-              <ButtonAnchor href="#caption-styles" variant="secondary" size="lg">
+              <ButtonAnchor
+                href="#caption-styles"
+                variant="secondary"
+                size="lg"
+                onClick={() =>
+                  trackEvent('cta_click', {
+                    cta_label: 'Explore Caption Styles',
+                    destination: '#caption-styles',
+                    source_path: '/',
+                  })
+                }
+              >
                 Explore Caption Styles
               </ButtonAnchor>
             </div>
@@ -101,15 +177,15 @@ export default function LandingPage() {
             <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-[#A1A1AA]">
               <li className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="size-4 text-[#A78BFA]" aria-hidden="true" />
-                100% free &middot; no login
+                100% free &middot; no login required
               </li>
               <li className="inline-flex items-center gap-1.5">
                 <Lock className="size-4 text-[#A78BFA]" aria-hidden="true" />
-                Runs on your free Gemini API key
+                Videos stay in your browser
               </li>
               <li className="inline-flex items-center gap-1.5">
                 <Film className="size-4 text-[#A78BFA]" aria-hidden="true" />
-                Local MP4, SRT &amp; VTT export
+                MP4, SRT &amp; VTT export
               </li>
             </ul>
           </div>
@@ -121,6 +197,51 @@ export default function LandingPage() {
       </section>
 
       <AdSlot placement="header-banner" />
+
+      {/* SECTION: WHAT IS REELTEXT & LANGUAGE ENGINE */}
+      <section
+        id="what-is-reeltext"
+        aria-labelledby="what-is-heading"
+        className="mx-auto max-w-7xl px-4 pt-16 pb-8 sm:px-6 lg:px-8"
+      >
+        <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#A78BFA]">
+              What Is ReelText?
+            </p>
+            <h2 id="what-is-heading" className="text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+              An AI Video Caption Maker Built for Hindi, English &amp; Hinglish Creators
+            </h2>
+            <p className="text-base leading-relaxed text-[#D4D4D8] [text-wrap:pretty]">
+              ReelText is an online subtitle and caption studio built by Saiyam Jain. Instead of
+              uploading heavy raw footage to subscription servers, ReelText extracts your clip&rsquo;s
+              audio in the browser, generates word-timed transcripts using your own free Google Gemini
+              or OpenAI API key, and renders finalized MP4 videos locally.
+            </p>
+            <p className="text-base leading-relaxed text-[#A1A1AA] [text-wrap:pretty]">
+              Creators can switch cleanly between <strong className="text-white">Hindi</strong>{' '}
+              (Devanagari), <strong className="text-white">English</strong>, and authentic{' '}
+              <strong className="text-white">Roman Hinglish</strong>—preserving phrases like{' '}
+              <em>&ldquo;Guys, aaj main aapko ek amazing AI tool dikhane wala hoon&rdquo;</em>{' '}
+              without awkward translation.
+            </p>
+          </div>
+
+          <Card className="overflow-hidden p-3">
+            <picture>
+              <source srcSet="/images/reeltext-studio-preview.webp" type="image/webp" />
+              <img
+                src="/images/reeltext-studio-preview.png"
+                alt="ReelText 3-step AI auto caption generator workflow showing local upload, Hindi and Hinglish AI transcription, and MP4 or SRT export"
+                width={800}
+                height={450}
+                loading="lazy"
+                className="h-auto w-full rounded-xl object-cover"
+              />
+            </picture>
+          </Card>
+        </div>
+      </section>
 
       {/* SECTION A: FEATURES */}
       <section
@@ -170,7 +291,7 @@ export default function LandingPage() {
               5-Step Browser Workflow
             </p>
             <h2 id="how-heading" className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              From raw video to viral captions in five steps
+              How automatic video caption generation works
             </h2>
           </div>
 
@@ -204,7 +325,7 @@ export default function LandingPage() {
               10 Functional Templates
             </p>
             <h2 id="styles-heading" className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Trending caption templates ready for preview and MP4 export
+              Trending subtitle styles ready for preview and MP4 export
             </h2>
             <p className="mt-3 text-base text-[#A1A1AA]">
               Every style preset works live in the editor and renders into your exported video.
@@ -229,6 +350,62 @@ export default function LandingPage() {
       </section>
 
       <AdSlot placement="between-sections" />
+
+      {/* SECTION: WHO SHOULD USE & BENEFITS */}
+      <section
+        id="who-uses-reeltext"
+        aria-labelledby="who-uses-heading"
+        className="border-t border-white/10 bg-[#100B19]/40"
+      >
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-2">
+            <div>
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#A78BFA]">
+                <Users className="size-3.5" aria-hidden="true" />
+                <span>Who Should Use ReelText</span>
+              </p>
+              <h2 id="who-uses-heading" className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+                Designed for short-form creators, educators &amp; podcasters
+              </h2>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                {CREATOR_AUDIENCES.map((aud) => (
+                  <Card key={aud.title} className="p-4">
+                    <h3 className="text-sm font-bold text-white">{aud.title}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">
+                      {aud.description}
+                    </p>
+                  </Card>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#A78BFA]">
+                Why Subtitles Matter
+              </p>
+              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+                Benefits of automatic video captions
+              </h2>
+              <Card className="mt-6 space-y-4 p-6">
+                <ul className="space-y-3 text-sm leading-relaxed text-[#D4D4D8]">
+                  {SUBTITLE_BENEFITS.map((benefit) => (
+                    <li key={benefit} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#A78BFA]" aria-hidden="true" />
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="pt-2">
+                  <ButtonLink to="/upload" size="md">
+                    <span>Upload a Video to Caption</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </ButtonLink>
+                </div>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* SECTION D: WHY REELTEXT */}
       <section
@@ -278,6 +455,43 @@ export default function LandingPage() {
               </div>
             </Card>
           </div>
+        </div>
+      </section>
+
+      {/* INTERNAL LINKING HUB: DEDICATED TOOLS & BLOG */}
+      <section
+        id="caption-tools-hub"
+        aria-labelledby="tools-hub-heading"
+        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#A78BFA]">
+              Dedicated Tools &amp; Resources
+            </p>
+            <h2 id="tools-hub-heading" className="mt-1 text-2xl font-bold text-white sm:text-3xl">
+              Explore Caption Generators &amp; Creator Articles
+            </h2>
+          </div>
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C4B5FD] hover:text-white"
+          >
+            <BookOpen className="size-4" aria-hidden="true" />
+            <span>Visit the ReelText Blog</span>
+          </Link>
+        </div>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {FOOTER_SEO_TOOL_LINKS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="rounded-xl border border-white/10 bg-[#100B19]/80 px-4 py-3 text-sm font-medium text-[#D4D4D8] transition-colors hover:border-[#A78BFA]/45 hover:bg-[#191025] hover:text-white"
+            >
+              {item.label}
+            </Link>
+          ))}
         </div>
       </section>
 

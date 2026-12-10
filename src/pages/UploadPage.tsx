@@ -9,6 +9,7 @@ import { ProjectSettingsPanel } from '@/components/dashboard/ProjectSettingsPane
 import { getTemplatePreset } from '@/data/templates';
 import { loadPreferences, savePreferences } from '@/services/preferencesStorage';
 import { saveProject } from '@/services/projectStorage';
+import { bucketDurationSeconds, bucketFileSizeMb, trackEvent } from '@/services/analytics';
 import type { CaptionTemplateId, LanguageMode } from '@/types/caption';
 import type { AspectRatioPreset, VideoMetadata, VideoProject } from '@/types/project';
 
@@ -50,6 +51,11 @@ export default function UploadPage() {
 
     try {
       await saveProject(project, file);
+      trackEvent('video_uploaded', {
+        mime_type: metadata.mimeType || 'video/mp4',
+        size_bucket: bucketFileSizeMb(metadata.sizeBytes),
+        duration_bucket: bucketDurationSeconds(metadata.durationSeconds),
+      });
       setSavedProject(project);
     } catch (err) {
       setSaveError(
@@ -60,7 +66,12 @@ export default function UploadPage() {
   };
 
   return (
-    <AppLayout title="Upload Video | ReelText by Saiyam Jain">
+    <AppLayout
+      title="Upload Video | ReelText by Saiyam Jain"
+      canonicalPath="/upload"
+      robots="noindex, follow"
+      pageType="app-workspace"
+    >
       <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#A78BFA]">

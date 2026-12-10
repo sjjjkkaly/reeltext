@@ -1,17 +1,43 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { AppLayout } from '@/components/layout/AppLayout';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { ButtonLink } from '@/components/ui/Button';
 import { AdSlot } from '@/components/ui/AdSlot';
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildCanonicalUrl,
+} from '@/config/seo';
+
+const BREADCRUMBS = [
+  { label: 'Home', to: '/' },
+  { label: 'Creator Guides', to: '/guides' },
+  { label: 'Instagram Reels Captions', to: '/guides/instagram-reels-captions' },
+];
 
 export default function ReelsCaptionsGuidePage() {
   return (
     <AppLayout
       title="How to Write Viral Instagram Reels Captions | ReelText Guides"
       description="Complete creator guide to Instagram Reels captions: 9:16 UI safe zones, 3-second hook text, word-by-word highlight pacing, and color contrast tips."
+      canonicalPath="/guides/instagram-reels-captions"
+      ogType="article"
+      schemaGraph={[
+        buildBreadcrumbSchema(BREADCRUMBS),
+        buildArticleSchema({
+          headline: 'How to Design High-Retention Instagram Reels Captions',
+          description:
+            'Complete creator guide to Instagram Reels captions: 9:16 UI safe zones, 3-second hook text, word-by-word highlight pacing, and color contrast tips.',
+          url: buildCanonicalUrl('/guides/instagram-reels-captions'),
+          datePublished: '2026-12-09',
+          dateModified: '2026-12-10',
+        }),
+      ]}
     >
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <Breadcrumbs items={BREADCRUMBS} />
         <Link
           to="/guides"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C4B5FD] hover:text-white"

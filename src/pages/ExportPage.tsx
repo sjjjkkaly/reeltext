@@ -29,6 +29,7 @@ import {
   triggerBlobDownload,
 } from '@/services/subtitleExporter';
 import { formatFileSize } from '@/services/videoService';
+import { trackEvent } from '@/services/analytics';
 import type { AspectRatioPreset, ExportQuality, VideoProject } from '@/types/project';
 
 export default function ExportPage() {
@@ -120,6 +121,11 @@ export default function ExportPage() {
         style: project.style,
         onProgress: setExportProgress,
       });
+      trackEvent('download_completed', {
+        export_format: 'mp4_rendered',
+        aspect_ratio: aspectRatio,
+        quality,
+      });
       setExportedMp4Blob(mp4);
     } catch (err) {
       if (!(err instanceof DOMException && err.name === 'AbortError')) {
@@ -138,7 +144,12 @@ export default function ExportPage() {
 
   if (loading) {
     return (
-      <AppLayout title="Export Video | ReelText by Saiyam Jain">
+      <AppLayout
+        title="Export Video | ReelText by Saiyam Jain"
+        canonicalPath="/export"
+        robots="noindex, follow"
+        pageType="app-workspace"
+      >
         <div className="flex min-h-[50dvh] items-center justify-center text-sm text-[#C4B5FD]">
           <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />
           Loading export workspace...
@@ -149,7 +160,12 @@ export default function ExportPage() {
 
   if (loadError || !project || !videoBlob) {
     return (
-      <AppLayout title="Export Video | ReelText by Saiyam Jain">
+      <AppLayout
+        title="Export Video | ReelText by Saiyam Jain"
+        canonicalPath="/export"
+        robots="noindex, follow"
+        pageType="app-workspace"
+      >
         <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
           <Card className="p-8 text-center">
             <h1 className="text-2xl font-extrabold text-white">
@@ -180,7 +196,12 @@ export default function ExportPage() {
   const safeFilename = sanitizeDownloadFilename(filename);
 
   return (
-    <AppLayout title={`Export ${project.title} | ReelText by Saiyam Jain`}>
+    <AppLayout
+      title={`Export ${project.title} | ReelText by Saiyam Jain`}
+      canonicalPath="/export"
+      robots="noindex, follow"
+      pageType="app-workspace"
+    >
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -220,7 +241,14 @@ export default function ExportPage() {
                   <Button
                     type="button"
                     size="sm"
-                    onClick={() => triggerBlobDownload(exportedMp4Blob, `${safeFilename}.mp4`)}
+                    onClick={() => {
+                      trackEvent('download_completed', {
+                        export_format: 'mp4',
+                        aspect_ratio: aspectRatio,
+                        quality,
+                      });
+                      triggerBlobDownload(exportedMp4Blob, `${safeFilename}.mp4`);
+                    }}
                   >
                     <Download className="size-4" aria-hidden="true" />
                     <span>Download {safeFilename}.mp4</span>
@@ -357,9 +385,10 @@ export default function ExportPage() {
                     type="button"
                     variant="secondary"
                     disabled={project.segments.length === 0}
-                    onClick={() =>
-                      downloadSrtFile(project.segments, safeFilename, project.style)
-                    }
+                    onClick={() => {
+                      trackEvent('download_completed', { export_format: 'srt' });
+                      downloadSrtFile(project.segments, safeFilename, project.style);
+                    }}
                   >
                     <FileText className="size-4" aria-hidden="true" />
                     <span>Download SRT</span>
@@ -368,9 +397,10 @@ export default function ExportPage() {
                     type="button"
                     variant="secondary"
                     disabled={project.segments.length === 0}
-                    onClick={() =>
-                      downloadVttFile(project.segments, safeFilename, project.style)
-                    }
+                    onClick={() => {
+                      trackEvent('download_completed', { export_format: 'vtt' });
+                      downloadVttFile(project.segments, safeFilename, project.style);
+                    }}
                   >
                     <FileText className="size-4" aria-hidden="true" />
                     <span>Download VTT</span>

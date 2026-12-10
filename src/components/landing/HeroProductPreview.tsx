@@ -18,10 +18,13 @@ export function HeroProductPreview() {
   const [selectedLang, setSelectedLang] = useState<LanguageMode>('hinglish');
   const [selectedTemplateId, setSelectedTemplateId] = useState<CaptionTemplateId>('creator');
   const [activeWordIdx, setActiveWordIdx] = useState(1);
-  const [isPlaying, setIsPlaying] = useState(() => {
-    if (typeof window === 'undefined') return true;
-    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIsPlaying(false);
+    }
+  }, []);
 
   const sample = HERO_DEMO_SAMPLES[selectedLang];
   const preset = getTemplatePreset(selectedTemplateId);

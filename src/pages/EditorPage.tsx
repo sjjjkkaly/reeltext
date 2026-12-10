@@ -212,7 +212,12 @@ export default function EditorPage() {
 
   if (loading) {
     return (
-      <AppLayout title="Caption Editor | ReelText by Saiyam Jain">
+      <AppLayout
+        title="Caption Editor | ReelText by Saiyam Jain"
+        canonicalPath="/editor"
+        robots="noindex, follow"
+        pageType="app-workspace"
+      >
         <div className="flex min-h-[50dvh] items-center justify-center text-sm text-[#C4B5FD]">
           <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />
           Loading project in Caption Editor...
@@ -223,7 +228,12 @@ export default function EditorPage() {
 
   if (loadError || !project || !videoBlob) {
     return (
-      <AppLayout title="Caption Editor | ReelText by Saiyam Jain">
+      <AppLayout
+        title="Caption Editor | ReelText by Saiyam Jain"
+        canonicalPath="/editor"
+        robots="noindex, follow"
+        pageType="app-workspace"
+      >
         <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
           <Card className="p-8 text-center">
             <h1 className="text-2xl font-extrabold text-white">
@@ -246,7 +256,12 @@ export default function EditorPage() {
   }
 
   return (
-    <AppLayout title={`${project.title} — Caption Editor | ReelText`}>
+    <AppLayout
+      title={`${project.title} — Caption Editor | ReelText`}
+      canonicalPath="/editor"
+      robots="noindex, follow"
+      pageType="app-workspace"
+    >
       <section className="mx-auto max-w-[1600px] px-3 py-4 sm:px-6 lg:px-8">
         {/* Top Editor Toolbar */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#A78BFA]/20 bg-[#100B19]/90 px-4 py-3">

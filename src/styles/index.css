@@ -275,6 +275,24 @@
     transition: inline-size 0.25s ease;
     animation: var(--progress-bar-animation, revert-rule);
   }
+
+  /* Accessible semantic breadcrumb divider (kept out of screen reader tree) */
+  .rt-breadcrumb > ol > li + li::before {
+    content: "/" / "";
+    margin-inline: 0.45rem;
+    color: rgba(167, 139, 250, 0.55);
+  }
+
+  .rt-breadcrumb > ol > li > a:focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (forced-colors: active) {
+    .rt-breadcrumb > ol > li > a[aria-current="page"] {
+      text-decoration: underline;
+    }
+  }
 }
 
 @keyframes rt-progress-indeterminate {

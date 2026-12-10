@@ -1,62 +1,200 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://reeltext.vercel.app/</loc>
+    <loc>https://reeltext.jainsaiyam.in/</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://reeltext.vercel.app/guides</loc>
+    <loc>https://reeltext.jainsaiyam.in/ai-caption-generator</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://reeltext.vercel.app/guides/instagram-reels-captions</loc>
+    <loc>https://reeltext.jainsaiyam.in/free-auto-caption-generator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/hindi-subtitle-generator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/hinglish-caption-generator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/english-subtitle-generator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/instagram-reels-caption-generator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/youtube-shorts-caption-generator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/video-to-text-generator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/automatic-subtitle-generator</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/video-caption-maker</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/blog</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/blog/how-to-add-automatic-captions-to-instagram-reels-free</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://reeltext.vercel.app/guides/hindi-hinglish-subtitles</loc>
+    <loc>https://reeltext.jainsaiyam.in/blog/best-free-ai-caption-generators-for-videos</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://reeltext.vercel.app/how-it-works</loc>
+    <loc>https://reeltext.jainsaiyam.in/blog/how-to-generate-hindi-subtitles-automatically</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://reeltext.vercel.app/dashboard</loc>
+    <loc>https://reeltext.jainsaiyam.in/blog/how-to-create-hinglish-captions-for-instagram-reels</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/blog/how-to-add-subtitles-to-youtube-shorts</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/blog/why-video-captions-are-important-for-content-creators</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/blog/how-to-convert-video-speech-into-text-using-ai</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/blog/how-to-create-professional-video-subtitles</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/blog/hindi-vs-hinglish-captions-which-should-you-use</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/blog/how-to-make-reels-more-accessible-with-subtitles</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/blog/how-to-add-stylish-captions-to-videos</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/blog/how-to-generate-english-subtitles-automatically</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/guides</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://reeltext.vercel.app/upload</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://reeltext.jainsaiyam.in/guides/instagram-reels-captions</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://reeltext.vercel.app/about</loc>
+    <loc>https://reeltext.jainsaiyam.in/guides/hindi-hinglish-subtitles</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/how-it-works</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/about</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://reeltext.jainsaiyam.in/contact</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://reeltext.vercel.app/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://reeltext.vercel.app/privacy</loc>
+    <loc>https://reeltext.jainsaiyam.in/privacy-policy</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://reeltext.vercel.app/terms</loc>
+    <loc>https://reeltext.jainsaiyam.in/terms-and-conditions</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://reeltext.vercel.app/disclaimer</loc>
+    <loc>https://reeltext.jainsaiyam.in/disclaimer</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

@@ -1,15 +1,25 @@
 import { AppLayout } from '@/components/layout/AppLayout';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { ButtonLink } from '@/components/ui/Button';
 import { HOW_IT_WORKS_STEPS } from '@/data/landingContent';
+import { buildBreadcrumbSchema } from '@/config/seo';
+
+const BREADCRUMBS = [
+  { label: 'Home', to: '/' },
+  { label: 'How It Works', to: '/how-it-works' },
+];
 
 export default function HowItWorksPage() {
   return (
     <AppLayout
-      title="How It Works | ReelText by Saiyam Jain"
-      description="See how ReelText stays 100% free by combining your own free Google Gemini API key with browser-based editing and FFmpeg.wasm MP4 export."
+      title="How ReelText Works | Free AI Auto Caption Workflow"
+      description="See how ReelText stays free by combining your own free Google Gemini API key with browser-based editing and local MP4, SRT, and VTT export."
+      canonicalPath="/how-it-works"
+      schemaGraph={[buildBreadcrumbSchema(BREADCRUMBS)]}
     >
-      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+        <Breadcrumbs items={BREADCRUMBS} />
         <p className="text-xs font-semibold uppercase tracking-widest text-[#A78BFA]">
           100% Free Creator Workflow
         </p>
